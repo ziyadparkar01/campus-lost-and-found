@@ -4,7 +4,7 @@
 
 @layer base {
   html {
-    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: Manrope, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background-color: #F6F5F0;
     color: #142B3B;
   }
@@ -15,36 +15,37 @@
     overflow-x: hidden;
     background-color: #F6F5F0;
     color: #142B3B;
+    line-height: 1.6;
   }
 
   :focus-visible {
-    outline: 2px solid #477C65;
+    outline: 2px solid #2F6B53;
     outline-offset: 2px;
   }
 }
 
 @layer components {
   .cc-card {
-    @apply rounded-xl border border-ivory-300 bg-white shadow-sm;
+    @apply rounded-[18px] border border-[#E4E2D9] bg-white shadow-sm;
   }
 
   .cc-input {
-    @apply w-full rounded-lg border border-ivory-300 bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-slate-400 transition-colors focus:border-campus focus:outline-none focus:ring-2 focus:ring-campus/20 disabled:cursor-not-allowed disabled:bg-ivory-100 disabled:text-slate-500;
+    @apply w-full rounded-[12px] border border-[#C9C7BD] bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-[#7C8890] transition-colors focus:border-campus focus:outline-none focus:ring-2 focus:ring-campus/20 disabled:cursor-not-allowed disabled:bg-ivory-100 disabled:text-slate-500;
   }
 
   .cc-label {
-    @apply mb-1.5 block text-sm font-medium text-navy;
+    @apply mb-1.5 block text-sm font-bold text-navy;
   }
 
   .cc-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-ivory-50 transition-colors hover:bg-navy-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-[12px] border border-navy bg-navy px-5 py-2.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-navy-800 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .cc-btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-ivory-300 bg-white px-4 py-2.5 text-sm font-semibold text-navy transition-colors hover:bg-ivory-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-[12px] border border-[#C9C7BD] bg-white px-5 py-2.5 text-sm font-bold text-navy transition-all hover:-translate-y-0.5 hover:bg-ivory-100 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .cc-btn-green {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-campus px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-campus-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-campus focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-[12px] border border-campus bg-campus px-5 py-2.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-campus-800 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-campus focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
   }
 }

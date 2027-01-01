@@ -9,6 +9,7 @@ export default {
           50: '#F1F5F8',
           100: '#DCE5EC',
           200: '#B8CBD9',
+          600: '#1F3D52',
           700: '#1D3E55',
           800: '#183448',
           900: '#142B3B',
@@ -19,15 +20,16 @@ export default {
           50: '#FDFCF9',
           100: '#F6F5F0',
           200: '#EAE7DD',
-          300: '#DCD7C8',
+          300: '#E4E2D9',
+          400: '#C9C7BD',
         },
         campus: {
-          DEFAULT: '#477C65',
-          50: '#EEF5F1',
+          DEFAULT: '#2F6B53',
+          50: '#E2F1E9',
           100: '#D6E8DF',
           600: '#477C65',
-          700: '#396552',
-          800: '#2D5041',
+          700: '#2F6B53',
+          800: '#23523F',
         },
         amberaccent: {
           DEFAULT: '#E8B86D',
@@ -40,7 +42,7 @@ export default {
       },
       fontFamily: {
         sans: [
-          'Inter',
+          'Manrope',
           'ui-sans-serif',
           'system-ui',
           '-apple-system',

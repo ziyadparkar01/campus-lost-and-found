@@ -2,17 +2,14 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
-  LogIn,
   LogOut,
   Menu,
   PlusCircle,
   Search,
   ShieldCheck,
   User,
-  UserPlus,
   X,
 } from 'lucide-react';
-import { BrandMark } from '../components/BrandMark';
 import { useAuth } from '../context/AuthContext';
 
 export function AppLayout() {
@@ -47,88 +44,69 @@ export function AppLayout() {
   }
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap ${
-      isActive
-        ? 'bg-navy-50 text-navy font-semibold'
-        : 'text-slate-700 hover:bg-ivory-200/70 hover:text-navy'
+    `inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-[15px] font-bold transition-colors whitespace-nowrap ${
+      isActive ? 'text-campus' : 'text-navy hover:text-campus'
     }`;
 
   const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+    `flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-bold transition-colors ${
       isActive
-        ? 'bg-navy-50 text-navy font-semibold'
-        : 'text-slate-700 hover:bg-ivory-100 hover:text-navy'
+        ? 'bg-campus-50 text-campus'
+        : 'text-navy hover:bg-ivory-200/70 hover:text-campus'
     }`;
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-hidden bg-ivory text-navy">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ivory-50"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
       >
         Skip to main content
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-ivory-300 bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-6 min-w-0">
-            <Link
-              to="/"
-              className="flex items-center gap-2.5 shrink-0 focus-visible:rounded-lg"
-            >
-              <BrandMark className="h-9 w-9 shrink-0" />
-              <div className="flex flex-col leading-none">
-                <span className="text-base font-bold tracking-tight text-navy">
-                  CampusConnect
-                </span>
-                <span className="text-[11px] font-medium text-campus">
-                  Lost &amp; Found
-                </span>
-              </div>
-            </Link>
+      <header className="sticky top-0 z-40 bg-ivory/95 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-4 px-6 py-5">
+          <Link
+            to="/"
+            className="text-[21px] font-extrabold tracking-tight text-navy hover:text-navy focus-visible:rounded-lg"
+          >
+            CampusConnect
+          </Link>
 
-            <nav
-              aria-label="Primary navigation"
-              className="hidden md:flex items-center gap-1"
-            >
-              <NavLink to="/items" className={navLinkClass}>
-                <Search className="h-4 w-4" aria-hidden="true" />
-                Browse
+          <nav
+            aria-label="Primary navigation"
+            className="hidden md:flex items-center gap-5"
+          >
+            <NavLink to="/items" className={navLinkClass}>
+              Browse items
+            </NavLink>
+            <NavLink to="/report/lost" className={navLinkClass}>
+              Report lost
+            </NavLink>
+            <NavLink to="/report/found" className={navLinkClass}>
+              Report found
+            </NavLink>
+            {user && (
+              <NavLink to="/dashboard" className={navLinkClass}>
+                Dashboard
               </NavLink>
-              <NavLink to="/report/lost" className={navLinkClass}>
-                <PlusCircle className="h-4 w-4 text-amberaccent-700" aria-hidden="true" />
-                Report Lost
+            )}
+            {user?.role === 'ADMIN' && (
+              <NavLink to="/admin" className={navLinkClass}>
+                Admin
               </NavLink>
-              <NavLink to="/report/found" className={navLinkClass}>
-                <PlusCircle className="h-4 w-4 text-campus" aria-hidden="true" />
-                Report Found
-              </NavLink>
-              {user && (
-                <NavLink to="/dashboard" className={navLinkClass}>
-                  <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
-                  Dashboard
-                </NavLink>
-              )}
-              {user?.role === 'ADMIN' && (
-                <NavLink to="/admin" className={navLinkClass}>
-                  <ShieldCheck className="h-4 w-4 text-campus" aria-hidden="true" />
-                  Admin
-                </NavLink>
-              )}
-            </nav>
-          </div>
+            )}
 
-          <div className="hidden md:flex items-center gap-2 shrink-0">
             {user ? (
-              <>
+              <div className="ml-2 flex items-center gap-2.5">
                 <Link
                   to="/profile"
-                  className="inline-flex items-center gap-2 rounded-lg border border-ivory-300 bg-ivory-50 px-3 py-1.5 text-sm font-medium text-navy transition-colors hover:bg-ivory-200"
+                  className="inline-flex items-center gap-2 rounded-[12px] border border-[#C9C7BD] bg-white px-3.5 py-2 text-sm font-bold text-navy transition-colors hover:bg-ivory-200/70"
                 >
                   <User className="h-4 w-4 text-campus" aria-hidden="true" />
-                  <span className="max-w-[140px] truncate">{user.fullName}</span>
+                  <span className="max-w-[130px] truncate">{user.fullName}</span>
                   {user.role === 'ADMIN' && (
-                    <span className="rounded bg-navy px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amberaccent">
+                    <span className="rounded bg-navy px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-amberaccent">
                       Admin
                     </span>
                   )}
@@ -137,31 +115,29 @@ export function AppLayout() {
                   type="button"
                   onClick={() => void handleLogout()}
                   disabled={loggingOut}
-                  className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-ivory-200 hover:text-navy disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-[12px] border border-navy bg-navy px-4 py-2 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 disabled:opacity-50"
                 >
                   <LogOut className="h-4 w-4" aria-hidden="true" />
-                  <span>{loggingOut ? 'Signing out...' : 'Logout'}</span>
+                  <span>{loggingOut ? 'Signing out...' : 'Sign out'}</span>
                 </button>
-              </>
+              </div>
             ) : (
-              <>
-                <Link
-                  to="/login"
-                  className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold text-navy transition-colors hover:bg-ivory-200"
-                >
-                  <LogIn className="h-4 w-4" aria-hidden="true" />
-                  Log In
-                </Link>
+              <div className="ml-2 flex items-center gap-2.5">
                 <Link
                   to="/register"
-                  className="cc-btn-primary py-2"
+                  className="px-2.5 py-2 text-[15px] font-bold text-navy hover:text-campus"
                 >
-                  <UserPlus className="h-4 w-4" aria-hidden="true" />
                   Register
                 </Link>
-              </>
+                <Link
+                  to="/login"
+                  className="inline-flex min-h-[46px] items-center justify-center rounded-[12px] border border-navy bg-navy px-6 text-[15px] font-bold text-white transition-transform hover:-translate-y-0.5 hover:text-white motion-reduce:hover:translate-y-0"
+                >
+                  Sign in
+                </Link>
+              </div>
             )}
-          </div>
+          </nav>
 
           <button
             type="button"
@@ -169,7 +145,7 @@ export function AppLayout() {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex items-center justify-center rounded-lg border border-ivory-300 bg-white p-2 text-navy hover:bg-ivory-100 md:hidden"
+            className="inline-flex items-center justify-center rounded-[12px] border border-[#C9C7BD] bg-white p-2.5 text-navy hover:bg-ivory-200 md:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -182,25 +158,25 @@ export function AppLayout() {
         {mobileMenuOpen && (
           <div
             id="mobile-nav-drawer"
-            className="border-t border-ivory-200 bg-white px-4 pb-4 pt-3 md:hidden"
+            className="border-t border-[#E4E2D9] bg-white px-6 pb-5 pt-3 md:hidden"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               <NavLink to="/items" className={mobileLinkClass}>
                 <Search className="h-4 w-4" aria-hidden="true" />
-                Browse Items
+                Browse items
               </NavLink>
               <NavLink to="/report/lost" className={mobileLinkClass}>
                 <PlusCircle className="h-4 w-4 text-amberaccent-700" aria-hidden="true" />
-                Report Lost Item
+                Report a lost item
               </NavLink>
               <NavLink to="/report/found" className={mobileLinkClass}>
                 <PlusCircle className="h-4 w-4 text-campus" aria-hidden="true" />
-                Report Found Item
+                Report a found item
               </NavLink>
 
               {user ? (
                 <>
-                  <div className="my-2 border-t border-ivory-200" />
+                  <div className="my-2 border-t border-[#E4E2D9]" />
                   <NavLink to="/dashboard" className={mobileLinkClass}>
                     <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
                     Dashboard
@@ -233,20 +209,20 @@ export function AppLayout() {
                     type="button"
                     onClick={() => void handleLogout()}
                     disabled={loggingOut}
-                    className="mt-1 flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-50"
+                    className="mt-1 flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-red-700 hover:bg-red-50 disabled:opacity-50"
                   >
                     <LogOut className="h-4 w-4" aria-hidden="true" />
-                    <span>{loggingOut ? 'Signing out...' : 'Logout'}</span>
+                    <span>{loggingOut ? 'Signing out...' : 'Sign out'}</span>
                   </button>
                 </>
               ) : (
                 <>
-                  <div className="my-2 border-t border-ivory-200" />
-                  <div className="grid grid-cols-2 gap-2 pt-1">
-                    <Link to="/login" className="cc-btn-secondary w-full">
-                      Log In
+                  <div className="my-2 border-t border-[#E4E2D9]" />
+                  <div className="grid grid-cols-2 gap-2.5 pt-1">
+                    <Link to="/login" className="cc-btn-primary w-full">
+                      Sign in
                     </Link>
-                    <Link to="/register" className="cc-btn-primary w-full">
+                    <Link to="/register" className="cc-btn-secondary w-full">
                       Register
                     </Link>
                   </div>
@@ -261,70 +237,46 @@ export function AppLayout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-ivory-300 bg-navy text-ivory-100">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            <div>
-              <div className="flex items-center gap-2.5">
-                <BrandMark className="h-8 w-8" />
-                <span className="text-base font-bold text-ivory-50">
-                  CampusConnect
-                </span>
-              </div>
-              <p className="mt-3 max-w-xs text-sm text-ivory-200/80">
-                Lost something? Let&apos;s bring it home. Privacy-first campus
-                lost-and-found reporting and verified handover management.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-amberaccent">
-                Quick Links
-              </h2>
-              <ul className="mt-3 space-y-2 text-sm text-ivory-200/90">
-                <li>
-                  <Link to="/items" className="hover:text-white hover:underline">
-                    Browse Lost &amp; Found
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/report/lost" className="hover:text-white hover:underline">
-                    Report Lost Item
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/report/found" className="hover:text-white hover:underline">
-                    Report Found Item
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to={user ? '/dashboard' : '/login'}
-                    className="hover:text-white hover:underline"
-                  >
-                    {user ? 'Student Dashboard' : 'Sign In / Register'}
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-amberaccent">
-                Privacy &amp; Safety
-              </h2>
-              <p className="mt-3 text-sm text-ivory-200/80">
-                Private identifying details and ownership claims are hidden from
-                public listings and reviewed exclusively by verified campus staff
-                before handover.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-navy-700 pt-6 text-xs text-ivory-200/70 sm:flex-row sm:items-center">
-            <p>&copy; {new Date().getFullYear()} CampusConnect. Campus Lost &amp; Found.</p>
-            <p>Version 0.1</p>
-          </div>
+      <footer className="mx-auto w-full max-w-[1160px] px-6 pb-12 pt-20 text-center">
+        <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-navy sm:text-[38px] sm:leading-[1.15]">
+          Picked something up today?
+        </h2>
+        <p className="mt-2.5 text-base text-[#55656F]">
+          Someone is probably looking for it.
+        </p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            to="/report/found"
+            className="inline-flex min-h-[50px] items-center justify-center rounded-[12px] border border-navy bg-navy px-6 text-[15px] font-bold text-white transition-transform hover:-translate-y-0.5 hover:text-white motion-reduce:hover:translate-y-0"
+          >
+            Report a found item
+          </Link>
+          <Link
+            to="/items"
+            className="inline-flex min-h-[50px] items-center justify-center rounded-[12px] border border-[#C9C7BD] bg-white px-6 text-[15px] font-bold text-navy transition-transform hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
+          >
+            Browse items
+          </Link>
         </div>
+
+        <div className="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-[#55656F]">
+          <Link to="/items" className="hover:text-campus">
+            Browse Lost &amp; Found
+          </Link>
+          <Link to="/report/lost" className="hover:text-campus">
+            Report Lost
+          </Link>
+          <Link to="/report/found" className="hover:text-campus">
+            Report Found
+          </Link>
+          <Link to={user ? '/dashboard' : '/login'} className="hover:text-campus">
+            {user ? 'Student Dashboard' : 'Sign in'}
+          </Link>
+        </div>
+
+        <p className="mt-6 text-sm text-[#55656F]">
+          CampusConnect, campus lost and found
+        </p>
       </footer>
     </div>
   );
