@@ -2,7 +2,19 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/((?!api/|assets/).*)",
+      "source": "/api/:path*",
+      "destination": "https://campus-lost-and-found-qrda.onrender.com/api/:path*"
+    },
+    {
+      "source": "/oauth2/:path*",
+      "destination": "https://campus-lost-and-found-qrda.onrender.com/oauth2/:path*"
+    },
+    {
+      "source": "/login/oauth2/:path*",
+      "destination": "https://campus-lost-and-found-qrda.onrender.com/login/oauth2/:path*"
+    },
+    {
+      "source": "/((?!api/|assets/|oauth2/|login/oauth2/).*)",
       "destination": "/index.html"
     }
   ]
