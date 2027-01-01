@@ -7,8 +7,25 @@ import { ApiClientError, resolveApiUrl } from '../services/apiClient';
 
 const OAUTH_ERROR_MESSAGES: Record<string, string> = {
   oauth_failed: 'Google sign-in could not be completed. Please try again.',
+  oauth_authentication_failed:
+    'Google sign-in could not be completed. Please try again.',
+  oauth_email_domain_not_allowed:
+    'Your Google account domain is not on the allowed campus email list.',
   domain_not_allowed:
     'Your Google account domain is not on the allowed campus email list.',
+  oauth_email_unverified:
+    'Your Google account email must be verified before signing in.',
+  oauth_account_exists_local:
+    'An account with this email already exists. Please sign in with your email and password.',
+  oauth_account_unavailable:
+    'Your CampusConnect account is currently unavailable for Google sign-in.',
+  oauth_provider_disabled:
+    'Google sign-in is not currently enabled on the server.',
+  invalid_token_response:
+    'Google OAuth token exchange failed. Check GOOGLE_CLIENT_SECRET on the server.',
+  authorization_request_not_found:
+    'Login session expired or cross-site cookies were blocked. Please allow cookies and try again.',
+  access_denied: 'Google sign-in was cancelled.',
   account_disabled: 'Your CampusConnect account is currently disabled.',
 };
 
@@ -29,7 +46,7 @@ export function LoginPage() {
   const oauthErrorCode = searchParams.get('error');
   const oauthError = oauthErrorCode
     ? OAUTH_ERROR_MESSAGES[oauthErrorCode] ||
-      'Sign-in did not succeed. Please try again.'
+      `Sign-in did not succeed (${oauthErrorCode}). Please try again.`
     : null;
 
   const fromState = (location.state as { from?: { pathname?: string; search?: string } } | null)
