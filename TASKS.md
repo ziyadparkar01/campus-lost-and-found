@@ -8,6 +8,7 @@
 - [x] Phase C (Agent 3): Spring Security, BCrypt auth, Google OIDC integration, CSRF/CORS, rate limiting, and security tests.
 - [x] Phase C (Agent 4): React + TypeScript + Tailwind CSS frontend with all 14 required pages, responsive navigation, and API/CSRF integration.
 - [x] Phase D/E: Post-login/logout CSRF refresh refinement, multipart empty-image guard, full `mvn test` (18/18), `mvn package`, frontend `tsc`/`eslint`/`vite build`, and live HTTP end-to-end + restart-persistence verification.
+- [x] Live MySQL 8.4 connection, Flyway migrations, Hibernate validation, and restart persistence verified via Docker (`campusconnect-mysql` on port `3307`).
 - [x] Phase G: `README.md`, `docs/TEST_REPORT.md`, `TASKS.md`, `PROJECT_LOG.md`.
 
 ## In Progress
@@ -17,6 +18,5 @@
 - *(None for v0.1 scope)*
 
 ## Blocked / Unverified in Local Environment
-- Live MySQL 8.4 connection check (Docker daemon / MySQL server unavailable locally; verified via H2 `MODE=MySQL` with Flyway SQL migrations).
-- Live Google OAuth 2.0 browser sign-in (requires `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`).
+- Interactive Google OAuth 2.0 browser sign-in (`googleEnabled: true` and `302` redirect verified; user browser consent pending).
 - Automated headless browser rendering at 360px–1440px (no local Chrome/Playwright binary installed).

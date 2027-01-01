@@ -26,7 +26,7 @@ cp .env.example .env
 Key environment variables (never commit `.env` or real secrets):
 | Variable | Description | Default / Example |
 |---|---|---|
-| `DB_URL` | JDBC MySQL connection URL | `jdbc:mysql://localhost:3306/campusconnect?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC` |
+| `DB_URL` | JDBC MySQL connection URL | `jdbc:mysql://localhost:3307/campusconnect?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC` |
 | `DB_USERNAME` | Database username | `campusconnect` |
 | `DB_PASSWORD` | Database password | `campusconnect_dev_password` |
 | `FRONTEND_URL` | Allowed CORS origin & OAuth redirect base | `http://localhost:5173` |

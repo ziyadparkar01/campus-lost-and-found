@@ -47,7 +47,10 @@ Executed against running `campusconnect-backend-0.1.0.jar` (`dev-h2` file-backed
 - Logged out student, verified `/api/items/my` returns `401`.
 - **Terminated and restarted backend** against the same persistent database and upload directory: verified `RECOVERED` status, redaction of `privateIdentifyingDetails`, served uploaded PNG bytes (`200`), and edited `LOST` item persisted across restart.
 
-## 5. Unverified / Blocked Checks
-- **Live MySQL 8.4 connection**: Not executed because Docker daemon and local `mysql` server are not installed/running in this workspace.
-- **Live Google OAuth 2.0 browser flow**: Not executed because Google OAuth client credentials were not supplied.
-- **Headless browser rendering (360px–1440px)**: Chrome/Playwright binaries are not installed in this environment; responsive layout and overflow protections were verified via code inspection of Tailwind classes.
+## 5. Live MySQL 8.4 Docker Verification
+- Started `campusconnect-mysql` (`mysql:8.4` via [docker-compose.yml](file:///Users/ziyad/.t3/projects/campus-lost-and-found/docker-compose.yml) on port `3307` to avoid colliding with another container on `3306`).
+- Verified Flyway `V1__init_schema.sql` + `V2__seed_data.sql`, Hibernate `ddl-auto: validate`, Spring Session JDBC, admin login (`admin@campus.edu`), item creation (`POST /api/items`), and restart persistence across a backend restart against live MySQL 8.4.
+
+## 6. Remaining Unverified Items
+- **Live Google OAuth 2.0 browser consent flow**: `/api/auth/providers` (`googleEnabled: true`) and `302` redirect to `accounts.google.com` were verified; interactive Google login in a real browser remains to be completed by the user.
+- **Automated headless browser rendering (360px–1440px)**: Chrome/Playwright binaries are not installed in this environment; responsive layout and overflow protections were verified via code inspection of Tailwind classes.
