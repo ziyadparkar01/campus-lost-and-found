@@ -1,0 +1,230 @@
+import { useState, type FormEvent } from 'react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Eye, EyeOff, LogIn } from 'lucide-react';
+import { AlertBanner } from '../components/AlertBanner';
+import { useAuth } from '../context/AuthContext';
+import { ApiClientError, resolveApiUrl } from '../services/apiClient';
+
+const OAUTH_ERROR_MESSAGES: Record<string, string> = {
+  oauth_failed: 'Google sign-in could not be completed. Please try again.',
+  domain_not_allowed:
+    'Your Google account domain is not on the allowed campus email list.',
+  account_disabled: 'Your CampusConnect account is currently disabled.',
+};
+
+export function LoginPage() {
+  const { login, googleEnabled } = useAuth();
+  const [searchParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+
+  const registered = searchParams.get('registered') === 'true';
+  const oauthErrorCode = searchParams.get('error');
+  const oauthError = oauthErrorCode
+    ? OAUTH_ERROR_MESSAGES[oauthErrorCode] ||
+      'Sign-in did not succeed. Please try again.'
+    : null;
+
+  const fromState = (location.state as { from?: { pathname?: string; search?: string } } | null)
+    ?.from;
+  const redirectTarget = fromState?.pathname
+    ? `${fromState.pathname}${fromState.search ?? ''}`
+    : '/dashboard';
+
+  async function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    const nextErrors: Record<string, string> = {};
+    if (!email.trim()) nextErrors.email = 'College email is required.';
+    if (!password) nextErrors.password = 'Password is required.';
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
+      return;
+    }
+
+    setSubmitting(true);
+    setError(null);
+    setFieldErrors({});
+
+    try {
+      await login({ email: email.trim(), password });
+      navigate(redirectTarget, { replace: true });
+    } catch (err) {
+      if (err instanceof ApiClientError) {
+        setError(err.message);
+        if (err.fieldErrors) setFieldErrors(err.fieldErrors);
+      } else {
+        setError('Unable to sign in. Please try again.');
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <div className="mx-auto max-w-md px-4 py-12 sm:px-6">
+      <div className="cc-card p-6 sm:p-8">
+        <div className="mb-6">
+          <h1 className="text-2xl font-bold tracking-tight text-navy">
+            Sign in to CampusConnect
+          </h1>
+          <p className="mt-1.5 text-sm text-slate-600">
+            Access your reports, submit ownership claims, and manage handovers.
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          {registered && (
+            <AlertBanner
+              variant="success"
+              title="Account created"
+              message="Your account is ready. Please sign in with your college email and password."
+            />
+          )}
+
+          {(error || oauthError) && (
+            <AlertBanner variant="error" message={error || oauthError!} />
+          )}
+
+          <form onSubmit={(e) => void handleSubmit(e)} noValidate className="space-y-4">
+            <div>
+              <label htmlFor="login-email" className="cc-label">
+                College Email
+              </label>
+              <input
+                id="login-email"
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@campus.edu"
+                className="cc-input"
+                required
+              />
+              {fieldErrors.email && (
+                <p className="mt-1 text-xs font-medium text-red-700">
+                  {fieldErrors.email}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="login-password" className="cc-label">
+                Password
+              </label>
+              <div className="relative">
+                <input
+                  id="login-password"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  className="cc-input pr-10"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-slate-500 hover:text-navy"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Eye className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
+              {fieldErrors.password && (
+                <p className="mt-1 text-xs font-medium text-red-700">
+                  {fieldErrors.password}
+                </p>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="cc-btn-primary w-full"
+            >
+              <LogIn className="h-4 w-4" aria-hidden="true" />
+              {submitting ? 'Signing in...' : 'Sign In'}
+            </button>
+          </form>
+
+          <div className="relative py-2">
+            <div className="absolute inset-0 flex items-center" aria-hidden="true">
+              <div className="w-full border-t border-ivory-300" />
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-white px-2.5 font-medium text-slate-500">
+                Or
+              </span>
+            </div>
+          </div>
+
+          {googleEnabled ? (
+            <a
+              href={resolveApiUrl('/oauth2/authorization/google')}
+              className="cc-btn-secondary w-full"
+            >
+              <svg
+                className="h-4 w-4"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  fill="#4285F4"
+                  d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+                />
+              </svg>
+              Continue with Google
+            </a>
+          ) : (
+            <div className="space-y-1.5">
+              <button
+                type="button"
+                disabled
+                className="cc-btn-secondary w-full"
+              >
+                Continue with Google
+              </button>
+              <p className="text-center text-xs text-slate-500">
+                Google OAuth awaits client configuration on the server.
+              </p>
+            </div>
+          )}
+
+          <p className="pt-2 text-center text-sm text-slate-600">
+            New to CampusConnect?{' '}
+            <Link
+              to="/register"
+              className="font-semibold text-campus hover:underline"
+            >
+              Create a student account
+            </Link>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
