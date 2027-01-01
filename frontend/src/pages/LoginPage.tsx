@@ -6,9 +6,10 @@ import { useAuth } from '../context/AuthContext';
 import { ApiClientError, resolveApiUrl } from '../services/apiClient';
 
 const OAUTH_ERROR_MESSAGES: Record<string, string> = {
-  oauth_failed: 'Google sign-in could not be completed. Please try again.',
+  oauth_failed:
+    'Google sign-in succeeded, but your browser blocked the cross-site session cookie. Lower Brave Shields / allow third-party cookies for this site and try again.',
   oauth_authentication_failed:
-    'Google sign-in could not be completed. Please try again.',
+    'Google authentication failed on the server. Please try again.',
   oauth_email_domain_not_allowed:
     'Your Google account domain is not on the allowed campus email list.',
   domain_not_allowed:
