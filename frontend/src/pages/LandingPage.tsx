@@ -57,7 +57,7 @@ export function LandingPage() {
           sort: 'newest',
         });
         if (active) {
-          setRecentItems(res.content);
+          setRecentItems(Array.isArray(res?.content) ? res.content : []);
         }
       } catch (err) {
         if (active) {

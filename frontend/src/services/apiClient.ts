@@ -199,5 +199,9 @@ export async function apiRequest<T>(
     return (await response.json()) as T;
   }
 
-  return (await response.text()) as unknown as T;
+  throw new ApiClientError(
+    'Backend API is not connected or returned an unexpected response. Verify VITE_API_BASE_URL.',
+    response.status || 502,
+    'INVALID_API_RESPONSE',
+  );
 }
