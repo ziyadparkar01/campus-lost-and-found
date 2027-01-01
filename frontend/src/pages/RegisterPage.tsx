@@ -22,7 +22,7 @@ export function RegisterPage() {
   const domainHint =
     allowedEmailDomains.length > 0 && !allowedEmailDomains.includes('*')
       ? `Allowed domains: ${allowedEmailDomains.map((d) => `@${d}`).join(', ')}`
-      : 'Use your official college or university email address.';
+      : 'Any valid email address is accepted.';
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
