@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 290" role="img">
+<title>Seeded registry breakdown by report type and status from V2__seed_data.sql</title>
+<rect width="1120" height="290" rx="24" fill="#F7F5EE"/>
+<g font-family="Manrope, Arial, Helvetica, sans-serif">
+  <text x="36" y="48" fill="#142B3B" font-size="26" font-weight="800">Seeded registry breakdown (5 sample items)</text>
+
+  <rect x="740" y="31" width="16" height="16" rx="3" fill="#1F6A52"/>
+  <text x="764" y="46" fill="#142B3B" font-size="17" font-weight="600">FOUND / OPEN</text>
+  <rect x="920" y="31" width="16" height="16" rx="3" fill="#E8B86D"/>
+  <text x="944" y="46" fill="#142B3B" font-size="17" font-weight="600">LOST / PENDING</text>
+
+  <text x="36" y="116" fill="#142B3B" font-size="20" font-weight="700">By report type</text>
+  <rect x="254" y="84" width="830" height="48" rx="8" fill="#E8B86D"/>
+  <rect x="254" y="84" width="498" height="48" rx="8" fill="#1F6A52"/>
+  <text x="274" y="115" fill="#FFFFFF" font-size="20" font-weight="700">3 FOUND (60%)</text>
+  <text x="1064" y="115" fill="#142B3B" font-size="20" font-weight="700" text-anchor="end">2 LOST (40%)</text>
+
+  <text x="36" y="190" fill="#142B3B" font-size="20" font-weight="700">By item status</text>
+  <rect x="254" y="158" width="830" height="48" rx="8" fill="#142B3B"/>
+  <rect x="254" y="158" width="664" height="48" rx="8" fill="#E8B86D"/>
+  <rect x="254" y="158" width="498" height="48" rx="8" fill="#1F6A52"/>
+  <text x="274" y="189" fill="#FFFFFF" font-size="18" font-weight="700">3 OPEN (60%)</text>
+  <text x="835" y="188" fill="#142B3B" font-size="14" font-weight="700" text-anchor="middle">1 CLAIM_PENDING</text>
+  <text x="1001" y="188" fill="#FFFFFF" font-size="14" font-weight="700" text-anchor="middle">1 RECOVERED</text>
+
+  <text x="36" y="254" fill="#55656F" font-size="17" font-weight="400">Counts match V2__seed_data.sql across 9 categories, 9 campus locations, and 3 synthetic accounts.</text>
+</g>
+</svg>

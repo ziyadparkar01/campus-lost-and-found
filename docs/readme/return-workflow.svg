@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 260" role="img">
+<title>FindLoop four-stage return workflow: report, public listing, claim review, and handover</title>
+<rect width="1120" height="260" rx="24" fill="#F7F5EE"/>
+<g font-family="Manrope, Arial, Helvetica, sans-serif">
+  <text x="36" y="48" fill="#142B3B" font-size="24" font-weight="800">FindLoop return workflow</text>
+  <text x="36" y="76" fill="#55656F" font-size="16" font-weight="400">Private identifying details stay restricted to the reporter and administrators across every stage.</text>
+
+  <!-- Step 1 -->
+  <rect x="36" y="106" width="234" height="118" rx="16" fill="#142B3B"/>
+  <text x="56" y="138" fill="#E8B86D" font-size="13" font-weight="800">STEP 1 · REPORT</text>
+  <text x="56" y="166" fill="#FFFFFF" font-size="18" font-weight="700">Lost or Found Item</text>
+  <text x="56" y="192" fill="#C3D3DC" font-size="13" font-weight="400">Optional JPEG/PNG photo</text>
+  <text x="56" y="210" fill="#C3D3DC" font-size="13" font-weight="400">+ private identifying clue</text>
+
+  <path d="M278 165 L302 165" stroke="#142B3B" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="300,159 310,165 300,171" fill="#142B3B"/>
+
+  <!-- Step 2 -->
+  <rect x="314" y="106" width="234" height="118" rx="16" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="2"/>
+  <text x="334" y="138" fill="#1F6A52" font-size="13" font-weight="800">STEP 2 · DISCOVER</text>
+  <text x="334" y="166" fill="#142B3B" font-size="18" font-weight="700">Public Listing (OPEN)</text>
+  <text x="334" y="192" fill="#55656F" font-size="13" font-weight="400">Search &amp; filter by location</text>
+  <text x="334" y="210" fill="#55656F" font-size="13" font-weight="400">Private clues stay omitted</text>
+
+  <path d="M556 165 L580 165" stroke="#142B3B" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="578,159 588,165 578,171" fill="#142B3B"/>
+
+  <!-- Step 3 -->
+  <rect x="592" y="106" width="234" height="118" rx="16" fill="#FDF7EC" stroke="#E8B86D" stroke-width="2"/>
+  <text x="612" y="138" fill="#8C5B14" font-size="13" font-weight="800">STEP 3 · VERIFY</text>
+  <text x="612" y="166" fill="#142B3B" font-size="18" font-weight="700">Claim &amp; Admin Review</text>
+  <text x="612" y="192" fill="#55656F" font-size="13" font-weight="400">Claimant submits evidence</text>
+  <text x="612" y="210" fill="#55656F" font-size="13" font-weight="400">Admin approves or rejects</text>
+
+  <path d="M834 165 L858 165" stroke="#142B3B" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="856,159 866,165 856,171" fill="#142B3B"/>
+
+  <!-- Step 4 -->
+  <rect x="870" y="106" width="214" height="118" rx="16" fill="#E3F2EC" stroke="#1F6A52" stroke-width="2"/>
+  <text x="890" y="138" fill="#1F6A52" font-size="13" font-weight="800">STEP 4 · HANDOVER</text>
+  <text x="890" y="166" fill="#142B3B" font-size="18" font-weight="700">Recovered</text>
+  <text x="890" y="192" fill="#17523F" font-size="13" font-weight="400">Handover confirmed</text>
+  <text x="890" y="210" fill="#17523F" font-size="13" font-weight="400">Audit log recorded</text>
+</g>
+</svg>
