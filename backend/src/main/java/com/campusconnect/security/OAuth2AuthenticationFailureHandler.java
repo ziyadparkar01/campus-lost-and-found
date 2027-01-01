@@ -16,7 +16,7 @@ public class OAuth2AuthenticationFailureHandler implements AuthenticationFailure
     private final String frontendUrl;
 
     public OAuth2AuthenticationFailureHandler(@Value("${app.frontend-url}") String frontendUrl) {
-        this.frontendUrl = frontendUrl;
+        this.frontendUrl = frontendUrl.split(",")[0].trim().replaceAll("/+$", "");
     }
 
     @Override
