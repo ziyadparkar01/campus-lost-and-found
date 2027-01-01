@@ -10,18 +10,27 @@ import {
   User,
   X,
 } from 'lucide-react';
+import { BrandMark } from '../components/BrandMark';
 import { useAuth } from '../context/AuthContext';
 
 export function AppLayout() {
   const { user, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -44,12 +53,14 @@ export function AppLayout() {
   }
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-[15px] font-bold transition-colors whitespace-nowrap ${
-      isActive ? 'text-campus' : 'text-navy hover:text-campus'
+    `inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-bold transition-all duration-150 whitespace-nowrap ${
+      isActive
+        ? 'bg-navy text-white shadow-sm'
+        : 'text-navy hover:bg-ivory-200/80 hover:text-campus'
     }`;
 
   const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-bold transition-colors ${
+    `flex min-h-[44px] items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-bold transition-colors ${
       isActive
         ? 'bg-campus-50 text-campus'
         : 'text-navy hover:bg-ivory-200/70 hover:text-campus'
@@ -64,21 +75,35 @@ export function AppLayout() {
         Skip to main content
       </a>
 
-      <header className="sticky top-0 z-40 bg-ivory/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-4 px-6 py-5">
+      <header
+        className={`sticky top-0 z-40 transition-all duration-200 ${
+          scrolled
+            ? 'border-b border-[#E2DFD5] bg-ivory/95 shadow-[0_8px_28px_rgba(20,43,59,0.06)] backdrop-blur-md'
+            : 'bg-ivory/85 backdrop-blur-sm'
+        }`}
+      >
+        <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <Link
             to="/"
-            className="text-[21px] font-extrabold tracking-tight text-navy hover:text-navy focus-visible:rounded-lg"
+            className="group flex items-center gap-2.5 rounded-xl pr-1 focus-visible:outline-none"
           >
-            CampusConnect
+            <BrandMark className="h-9 w-9 shrink-0 transition-transform duration-300 group-hover:rotate-[-10deg] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:transform-none" />
+            <div className="flex flex-col leading-none">
+              <span className="text-[20px] font-extrabold tracking-tight text-navy">
+                FindLoop
+              </span>
+              <span className="hidden text-[11px] font-bold tracking-wide text-campus sm:block">
+                Campus Lost &amp; Found
+              </span>
+            </div>
           </Link>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-5"
+            className="hidden md:flex items-center gap-1 rounded-full border border-[#E2DFD5] bg-white/85 p-1 shadow-[0_2px_10px_rgba(20,43,59,0.03)]"
           >
             <NavLink to="/items" className={navLinkClass}>
-              Browse items
+              Browse
             </NavLink>
             <NavLink to="/report/lost" className={navLinkClass}>
               Report lost
@@ -96,17 +121,19 @@ export function AppLayout() {
                 Admin
               </NavLink>
             )}
+          </nav>
 
+          <div className="hidden md:flex items-center gap-2 shrink-0">
             {user ? (
-              <div className="ml-2 flex items-center gap-2.5">
+              <>
                 <Link
                   to="/profile"
-                  className="inline-flex items-center gap-2 rounded-[12px] border border-[#C9C7BD] bg-white px-3.5 py-2 text-sm font-bold text-navy transition-colors hover:bg-ivory-200/70"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#C8C4B8] bg-white px-3.5 py-1.5 text-sm font-bold text-navy transition-all hover:border-navy/40 hover:bg-ivory-50"
                 >
                   <User className="h-4 w-4 text-campus" aria-hidden="true" />
-                  <span className="max-w-[130px] truncate">{user.fullName}</span>
+                  <span className="max-w-[125px] truncate">{user.fullName}</span>
                   {user.role === 'ADMIN' && (
-                    <span className="rounded bg-navy px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-amberaccent">
+                    <span className="rounded-full bg-navy px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-amberaccent">
                       Admin
                     </span>
                   )}
@@ -115,29 +142,29 @@ export function AppLayout() {
                   type="button"
                   onClick={() => void handleLogout()}
                   disabled={loggingOut}
-                  className="inline-flex items-center gap-1.5 rounded-[12px] border border-navy bg-navy px-4 py-2 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 disabled:opacity-50"
+                  className="cc-btn-primary min-h-[42px] rounded-full px-4 py-1.5"
                 >
                   <LogOut className="h-4 w-4" aria-hidden="true" />
                   <span>{loggingOut ? 'Signing out...' : 'Sign out'}</span>
                 </button>
-              </div>
+              </>
             ) : (
-              <div className="ml-2 flex items-center gap-2.5">
+              <>
                 <Link
                   to="/register"
-                  className="px-2.5 py-2 text-[15px] font-bold text-navy hover:text-campus"
+                  className="rounded-full px-3.5 py-2 text-sm font-bold text-navy transition-colors hover:bg-ivory-200/70 hover:text-campus"
                 >
                   Register
                 </Link>
                 <Link
                   to="/login"
-                  className="inline-flex min-h-[46px] items-center justify-center rounded-[12px] border border-navy bg-navy px-6 text-[15px] font-bold text-white transition-transform hover:-translate-y-0.5 hover:text-white motion-reduce:hover:translate-y-0"
+                  className="cc-btn-primary min-h-[42px] rounded-full px-5 py-2"
                 >
                   Sign in
                 </Link>
-              </div>
+              </>
             )}
-          </nav>
+          </div>
 
           <button
             type="button"
@@ -145,7 +172,7 @@ export function AppLayout() {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex items-center justify-center rounded-[12px] border border-[#C9C7BD] bg-white p-2.5 text-navy hover:bg-ivory-200 md:hidden"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#C8C4B8] bg-white p-2.5 text-navy transition-colors hover:bg-ivory-200 md:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -158,7 +185,7 @@ export function AppLayout() {
         {mobileMenuOpen && (
           <div
             id="mobile-nav-drawer"
-            className="border-t border-[#E4E2D9] bg-white px-6 pb-5 pt-3 md:hidden"
+            className="fl-scale-in border-t border-[#E2DFD5] bg-white px-5 pb-5 pt-3 shadow-xl md:hidden"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               <NavLink to="/items" className={mobileLinkClass}>
@@ -176,7 +203,7 @@ export function AppLayout() {
 
               {user ? (
                 <>
-                  <div className="my-2 border-t border-[#E4E2D9]" />
+                  <div className="my-2 border-t border-[#E2DFD5]" />
                   <NavLink to="/dashboard" className={mobileLinkClass}>
                     <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
                     Dashboard
@@ -209,7 +236,7 @@ export function AppLayout() {
                     type="button"
                     onClick={() => void handleLogout()}
                     disabled={loggingOut}
-                    className="mt-1 flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-red-700 hover:bg-red-50 disabled:opacity-50"
+                    className="mt-1 flex min-h-[44px] items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left text-sm font-bold text-red-700 hover:bg-red-50 disabled:opacity-50"
                   >
                     <LogOut className="h-4 w-4" aria-hidden="true" />
                     <span>{loggingOut ? 'Signing out...' : 'Sign out'}</span>
@@ -217,7 +244,7 @@ export function AppLayout() {
                 </>
               ) : (
                 <>
-                  <div className="my-2 border-t border-[#E4E2D9]" />
+                  <div className="my-2 border-t border-[#E2DFD5]" />
                   <div className="grid grid-cols-2 gap-2.5 pt-1">
                     <Link to="/login" className="cc-btn-primary w-full">
                       Sign in
@@ -233,50 +260,70 @@ export function AppLayout() {
         )}
       </header>
 
-      <main id="main-content" className="flex-1">
+      <main
+        id="main-content"
+        key={location.pathname}
+        className="fl-route-enter flex-1"
+      >
         <Outlet />
       </main>
 
-      <footer className="mx-auto w-full max-w-[1160px] px-6 pb-12 pt-20 text-center">
-        <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-navy sm:text-[38px] sm:leading-[1.15]">
-          Picked something up today?
-        </h2>
-        <p className="mt-2.5 text-base text-[#55656F]">
-          Someone is probably looking for it.
-        </p>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            to="/report/found"
-            className="inline-flex min-h-[50px] items-center justify-center rounded-[12px] border border-navy bg-navy px-6 text-[15px] font-bold text-white transition-transform hover:-translate-y-0.5 hover:text-white motion-reduce:hover:translate-y-0"
-          >
-            Report a found item
-          </Link>
-          <Link
-            to="/items"
-            className="inline-flex min-h-[50px] items-center justify-center rounded-[12px] border border-[#C9C7BD] bg-white px-6 text-[15px] font-bold text-navy transition-transform hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
-          >
-            Browse items
-          </Link>
-        </div>
+      <footer className="mt-20 px-4 pb-8 sm:px-6">
+        <div className="fl-dot-grid mx-auto max-w-[1180px] rounded-[28px] bg-navy px-6 py-12 text-white shadow-[0_24px_54px_rgba(20,43,59,0.2)] sm:px-10">
+          <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+            <div className="max-w-lg">
+              <div className="inline-flex items-center gap-2.5">
+                <BrandMark className="h-8 w-8" />
+                <span className="text-lg font-extrabold tracking-tight text-ivory-50">
+                  FindLoop
+                </span>
+              </div>
+              <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                Picked something up today?
+              </h2>
+              <p className="mt-2 text-sm text-[#C3D3DC] sm:text-base">
+                Someone on campus is probably looking for it. Post a quick found
+                report and keep private details protected.
+              </p>
+            </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-[#55656F]">
-          <Link to="/items" className="hover:text-campus">
-            Browse Lost &amp; Found
-          </Link>
-          <Link to="/report/lost" className="hover:text-campus">
-            Report Lost
-          </Link>
-          <Link to="/report/found" className="hover:text-campus">
-            Report Found
-          </Link>
-          <Link to={user ? '/dashboard' : '/login'} className="hover:text-campus">
-            {user ? 'Student Dashboard' : 'Sign in'}
-          </Link>
-        </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                to="/report/found"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-[12px] border border-amberaccent bg-amberaccent px-5 text-sm font-bold text-navy transition-transform duration-150 hover:-translate-y-0.5 hover:bg-amberaccent-500/90 motion-reduce:transition-none motion-reduce:hover:transform-none"
+              >
+                Report a found item
+              </Link>
+              <Link
+                to="/items"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-[12px] border border-white/25 bg-white/10 px-5 text-sm font-bold text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-white/20 motion-reduce:transition-none motion-reduce:hover:transform-none"
+              >
+                Browse items
+              </Link>
+            </div>
+          </div>
 
-        <p className="mt-6 text-sm text-[#55656F]">
-          CampusConnect, campus lost and found
-        </p>
+          <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-6 text-xs text-[#C3D3DC] sm:flex-row sm:items-center">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-semibold">
+              <Link to="/items" className="hover:text-white hover:underline">
+                Browse Lost &amp; Found
+              </Link>
+              <Link to="/report/lost" className="hover:text-white hover:underline">
+                Report Lost
+              </Link>
+              <Link to="/report/found" className="hover:text-white hover:underline">
+                Report Found
+              </Link>
+              <Link
+                to={user ? '/dashboard' : '/login'}
+                className="hover:text-white hover:underline"
+              >
+                {user ? 'Student Dashboard' : 'Sign in'}
+              </Link>
+            </div>
+            <p className="font-medium">FindLoop — campus lost and found</p>
+          </div>
+        </div>
       </footer>
     </div>
   );

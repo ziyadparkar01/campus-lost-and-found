@@ -49,7 +49,7 @@ export function AlertBanner({
   return (
     <div
       role={style.role}
-      className={`flex items-start gap-3 rounded-xl border px-4 py-3 text-sm ${style.container} ${className}`}
+      className={`fl-scale-in flex items-start gap-3 rounded-[14px] border px-4 py-3 text-sm ${style.container} ${className}`}
     >
       <Icon className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
       <div className="min-w-0 flex-1">

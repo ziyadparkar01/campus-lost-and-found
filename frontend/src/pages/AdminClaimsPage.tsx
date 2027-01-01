@@ -363,7 +363,7 @@ export function AdminClaimsPage() {
 
                 {/* Inline Action Drawer */}
                 {isPanelOpen && activeAction && (
-                  <div className="mt-4 rounded-xl border border-ivory-300 bg-ivory-50 p-4">
+                  <div className="fl-scale-in mt-4 rounded-[16px] border border-[#C8C4B8] bg-ivory p-4">
                     <h4 className="text-sm font-bold text-navy">
                       {activeAction.mode === 'approve' &&
                         `Approve Claim #${claim.id}`}

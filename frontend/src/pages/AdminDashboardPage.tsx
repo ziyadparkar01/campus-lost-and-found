@@ -10,6 +10,7 @@ import {
   Search,
 } from 'lucide-react';
 import { AlertBanner } from '../components/AlertBanner';
+import { AnimatedCounter } from '../components/AnimatedCounter';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { adminService } from '../services/adminService';
 import type { AdminDashboardDto } from '../types/api';
@@ -87,30 +88,30 @@ export function AdminDashboardPage() {
             aria-label="Campus lost and found metrics"
             className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
           >
-            <div className="cc-card p-5">
+            <div className="fl-card-interactive p-5">
               <div className="flex items-center justify-between">
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                   Total Reports
                 </p>
                 <Package className="h-4 w-4 text-navy" aria-hidden="true" />
               </div>
-              <p className="mt-2 text-3xl font-bold text-navy">
-                {dashboard.totalItems}
+              <p className="mt-2 text-3xl font-extrabold text-navy">
+                <AnimatedCounter value={dashboard.totalItems} />
               </p>
               <p className="mt-1 text-xs text-slate-600">
                 {dashboard.lostItems} lost &bull; {dashboard.foundItems} found
               </p>
             </div>
 
-            <div className="cc-card p-5">
+            <div className="fl-card-interactive p-5">
               <div className="flex items-center justify-between">
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                   Pending Claims
                 </p>
                 <Clock className="h-4 w-4 text-amberaccent-700" aria-hidden="true" />
               </div>
-              <p className="mt-2 text-3xl font-bold text-amberaccent-700">
-                {dashboard.pendingClaims}
+              <p className="mt-2 text-3xl font-extrabold text-amberaccent-700">
+                <AnimatedCounter value={dashboard.pendingClaims} />
               </p>
               <Link
                 to="/admin/claims?status=PENDING"
@@ -121,15 +122,15 @@ export function AdminDashboardPage() {
               </Link>
             </div>
 
-            <div className="cc-card p-5">
+            <div className="fl-card-interactive p-5">
               <div className="flex items-center justify-between">
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                   Approved for Handover
                 </p>
                 <ClipboardCheck className="h-4 w-4 text-campus" aria-hidden="true" />
               </div>
-              <p className="mt-2 text-3xl font-bold text-navy">
-                {dashboard.approvedClaims}
+              <p className="mt-2 text-3xl font-extrabold text-navy">
+                <AnimatedCounter value={dashboard.approvedClaims} />
               </p>
               <Link
                 to="/admin/claims?status=APPROVED"
@@ -140,15 +141,15 @@ export function AdminDashboardPage() {
               </Link>
             </div>
 
-            <div className="cc-card p-5">
+            <div className="fl-card-interactive p-5">
               <div className="flex items-center justify-between">
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                   Recovered / Handovers
                 </p>
                 <CheckCircle2 className="h-4 w-4 text-campus" aria-hidden="true" />
               </div>
-              <p className="mt-2 text-3xl font-bold text-campus">
-                {dashboard.totalHandovers}
+              <p className="mt-2 text-3xl font-extrabold text-campus">
+                <AnimatedCounter value={dashboard.totalHandovers} />
               </p>
               <p className="mt-1 text-xs text-slate-600">
                 {dashboard.recoveredItems} items recovered &bull;{' '}

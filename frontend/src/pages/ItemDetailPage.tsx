@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { AlertBanner } from '../components/AlertBanner';
 import { ItemForm } from '../components/ItemForm';
+import { ItemLifecycleStepper } from '../components/ItemLifecycleStepper';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { StatusBadge } from '../components/StatusBadge';
 import { useAuth } from '../context/AuthContext';
@@ -264,7 +265,7 @@ export function ItemDetailPage() {
         )}
 
         {confirmWithdraw && (
-          <div className="rounded-xl border border-red-200 bg-red-50 p-4">
+          <div className="fl-scale-in rounded-[18px] border border-red-200 bg-red-50 p-5">
             <p className="text-sm font-semibold text-red-900">
               Withdraw this item report?
             </p>
@@ -361,11 +362,15 @@ export function ItemDetailPage() {
                     )}
                   </div>
 
-                  <h1 className="mt-3 text-2xl font-bold tracking-tight text-navy">
+                  <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">
                     {item.itemName}
                   </h1>
 
-                  <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-700">
+                  <div className="mt-4 rounded-[16px] border border-[#E2DFD5] bg-ivory p-4">
+                    <ItemLifecycleStepper itemStatus={item.status} />
+                  </div>
+
+                  <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-slate-700">
                     {item.description}
                   </p>
 

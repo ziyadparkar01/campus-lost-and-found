@@ -14,7 +14,6 @@ const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const ALLOWED_IMAGE_TYPES = new Set([
   'image/jpeg',
   'image/png',
-  'image/webp',
 ]);
 
 interface ItemFormInitialValues {
@@ -96,7 +95,7 @@ export function ItemForm({
     if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
       setLocalErrors((prev) => ({
         ...prev,
-        image: 'Please choose a JPEG, PNG, or WebP image.',
+        image: 'Please choose a JPEG or PNG image.',
       }));
       e.target.value = '';
       return;
@@ -354,7 +353,7 @@ export function ItemForm({
 
         <div className="sm:col-span-2">
           <label htmlFor="itemImage" className="cc-label">
-            Photo (Optional, JPEG/PNG/WebP up to 5 MB)
+            Photo (Optional, JPEG/PNG up to 5 MB)
           </label>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
             <label
@@ -370,12 +369,12 @@ export function ItemForm({
                     : 'Choose an image file'}
               </span>
               <span className="mt-1 text-xs text-slate-500">
-                Max 5 MB &bull; Metadata is stripped automatically on upload
+                Max 5 MB &bull; JPEG or PNG
               </span>
               <input
                 id="itemImage"
                 type="file"
-                accept="image/jpeg,image/png,image/webp"
+                accept="image/jpeg,image/png"
                 onChange={handleFileChange}
                 className="sr-only"
               />

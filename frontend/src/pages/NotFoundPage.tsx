@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
-import { Compass, Home, Search } from 'lucide-react';
+import { Home, Search } from 'lucide-react';
+import { BrandMark } from '../components/BrandMark';
 
 export function NotFoundPage() {
   return (
     <div className="mx-auto max-w-xl px-4 py-20 text-center sm:px-6">
-      <div className="cc-card p-8 sm:p-12">
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-ivory-200 text-navy">
-          <Compass className="h-7 w-7" aria-hidden="true" />
+      <div className="cc-card fl-scale-in p-8 sm:p-12">
+        <div className="fl-float mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-ivory">
+          <BrandMark className="h-12 w-12" />
         </div>
         <p className="text-xs font-bold uppercase tracking-widest text-campus">
           404 &bull; Page Not Found

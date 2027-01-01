@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, ExternalLink, Search } from 'lucide-react';
 import { AlertBanner } from '../components/AlertBanner';
 import { EmptyState } from '../components/EmptyState';
+import { ItemLifecycleStepper } from '../components/ItemLifecycleStepper';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { Pagination } from '../components/Pagination';
 import { StatusBadge } from '../components/StatusBadge';
@@ -78,8 +79,12 @@ export function MyClaimsPage() {
 
       {!loading && !error && data && data.content.length > 0 && (
         <div className="space-y-4">
-          {data.content.map((claim) => (
-            <article key={claim.id} className="cc-card p-5 sm:p-6">
+          {data.content.map((claim, idx) => (
+            <article
+              key={claim.id}
+              style={{ animationDelay: `${Math.min(idx, 8) * 45}ms` }}
+              className="cc-card fl-enter p-5 sm:p-6"
+            >
               <div className="flex flex-col justify-between gap-3 border-b border-ivory-200 pb-4 sm:flex-row sm:items-center">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
@@ -89,7 +94,7 @@ export function MyClaimsPage() {
                       {formatDateTime(claim.createdAt)}
                     </span>
                   </div>
-                  <h2 className="mt-1.5 text-lg font-bold text-navy">
+                  <h2 className="mt-1.5 text-lg font-extrabold text-navy">
                     {claim.itemName || `Found Item #${claim.itemId}`}
                   </h2>
                 </div>
@@ -101,6 +106,14 @@ export function MyClaimsPage() {
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   View Item
                 </Link>
+              </div>
+
+              <div className="mt-4 rounded-[14px] border border-[#E2DFD5] bg-ivory/70 px-4 py-3">
+                <ItemLifecycleStepper
+                  itemStatus={claim.itemStatus}
+                  claimStatus={claim.status}
+                  compact
+                />
               </div>
 
               <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">

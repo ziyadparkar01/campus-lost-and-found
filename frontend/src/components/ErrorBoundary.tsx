@@ -26,7 +26,7 @@ export class ErrorBoundary extends Component<
   }
 
   public componentDidCatch(error: Error, info: ErrorInfo): void {
-    console.error('CampusConnect UI error:', error, info);
+    console.error('FindLoop UI error:', error, info);
   }
 
   public render() {

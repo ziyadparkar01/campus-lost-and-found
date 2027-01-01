@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
+import { Check, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
 import { AlertBanner } from '../components/AlertBanner';
 import { EmptyState } from '../components/EmptyState';
 import { ItemCard } from '../components/ItemCard';
-import { LoadingSpinner } from '../components/LoadingSpinner';
+import { ItemCardSkeleton } from '../components/ItemCardSkeleton';
 import { Pagination } from '../components/Pagination';
 import { itemService } from '../services/itemService';
 import type {
@@ -196,6 +196,58 @@ export function BrowseItemsPage() {
 
       {/* Search & Filters */}
       <section aria-label="Search and filters" className="cc-card mb-6 p-4 sm:p-5">
+        <div
+          role="group"
+          aria-label="Quick item filters"
+          className="mb-3.5 flex flex-wrap items-center gap-2"
+        >
+          {[
+            {
+              label: 'All items',
+              active: !typeParam && !statusParam,
+              activeClasses: 'border-navy bg-navy text-white shadow-sm',
+              idleClasses: 'border-[#E4E2D9] bg-ivory text-navy hover:border-[#C9C7BD]',
+              onClick: () => updateParams({ type: null, status: null }),
+            },
+            {
+              label: 'Found on campus',
+              active: typeParam === 'FOUND' && !statusParam,
+              activeClasses: 'border-campus bg-campus text-white shadow-sm',
+              idleClasses: 'border-[#E4E2D9] bg-ivory text-navy hover:border-campus/50',
+              onClick: () => updateParams({ type: 'FOUND', status: null }),
+            },
+            {
+              label: 'Lost items',
+              active: typeParam === 'LOST' && !statusParam,
+              activeClasses: 'border-amberaccent-500 bg-amberaccent text-navy shadow-sm',
+              idleClasses: 'border-[#E4E2D9] bg-ivory text-navy hover:border-amberaccent',
+              onClick: () => updateParams({ type: 'LOST', status: null }),
+            },
+            {
+              label: 'Recovered',
+              active: statusParam === 'RECOVERED' && !typeParam,
+              activeClasses: 'border-campus bg-campus text-white shadow-sm',
+              idleClasses: 'border-[#E4E2D9] bg-ivory text-navy hover:border-campus/50',
+              onClick: () => updateParams({ status: 'RECOVERED', type: null }),
+            },
+          ].map((chip) => (
+            <button
+              key={chip.label}
+              type="button"
+              aria-pressed={chip.active}
+              onClick={chip.onClick}
+              className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-campus focus-visible:ring-offset-2 ${
+                chip.active ? chip.activeClasses : chip.idleClasses
+              }`}
+            >
+              {chip.active && (
+                <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              )}
+              <span>{chip.label}</span>
+            </button>
+          ))}
+        </div>
+
         <form onSubmit={handleSearchSubmit} className="flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
             <Search
@@ -368,7 +420,78 @@ export function BrowseItemsPage() {
       </section>
 
       {/* Results */}
-      {loading && <LoadingSpinner label="Searching campus items..." />}
+      {!loading && !error && results && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#55656F]">
+          <span className="tabular-nums">
+            {results.totalElements}{' '}
+            {results.totalElements === 1 ? 'report' : 'reports'} found
+          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {qParam && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchInput('');
+                  updateParams({ q: null });
+                }}
+                className="fl-chip-pop inline-flex items-center gap-1 rounded-full border border-[#C8C4B8] bg-white px-2.5 py-1 text-xs font-bold text-navy hover:border-navy"
+              >
+                <span>&ldquo;{qParam}&rdquo;</span>
+                <X className="h-3 w-3" aria-hidden="true" />
+              </button>
+            )}
+            {categoryIdParam && (
+              <button
+                type="button"
+                onClick={() => updateParams({ categoryId: null })}
+                className="fl-chip-pop inline-flex items-center gap-1 rounded-full border border-[#C8C4B8] bg-white px-2.5 py-1 text-xs font-bold text-navy hover:border-navy"
+              >
+                <span>
+                  {categories.find((c) => String(c.id) === categoryIdParam)?.name ??
+                    'Category'}
+                </span>
+                <X className="h-3 w-3" aria-hidden="true" />
+              </button>
+            )}
+            {locationIdParam && (
+              <button
+                type="button"
+                onClick={() => updateParams({ locationId: null })}
+                className="fl-chip-pop inline-flex items-center gap-1 rounded-full border border-[#C8C4B8] bg-white px-2.5 py-1 text-xs font-bold text-navy hover:border-navy"
+              >
+                <span>
+                  {locations.find((l) => String(l.id) === locationIdParam)?.name ??
+                    'Location'}
+                </span>
+                <X className="h-3 w-3" aria-hidden="true" />
+              </button>
+            )}
+            {(fromDateParam || toDateParam) && (
+              <button
+                type="button"
+                onClick={() => updateParams({ fromDate: null, toDate: null })}
+                className="fl-chip-pop inline-flex items-center gap-1 rounded-full border border-[#C8C4B8] bg-white px-2.5 py-1 text-xs font-bold text-navy hover:border-navy"
+              >
+                <span>
+                  {fromDateParam || '…'} &rarr; {toDateParam || '…'}
+                </span>
+                <X className="h-3 w-3" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {loading && (
+        <div
+          aria-label="Searching campus items"
+          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {[0, 1, 2, 3, 4, 5].map((slot) => (
+            <ItemCardSkeleton key={slot} />
+          ))}
+        </div>
+      )}
 
       {!loading && error && (
         <AlertBanner variant="error" title="Search error" message={error} />
@@ -403,8 +526,14 @@ export function BrowseItemsPage() {
       {!loading && !error && results && results.content.length > 0 && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {results.content.map((item) => (
-              <ItemCard key={item.id} item={item} />
+            {results.content.map((item, idx) => (
+              <div
+                key={item.id}
+                style={{ animationDelay: `${Math.min(idx, 8) * 40}ms` }}
+                className="fl-enter"
+              >
+                <ItemCard item={item} />
+              </div>
             ))}
           </div>
 

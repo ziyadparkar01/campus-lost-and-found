@@ -180,7 +180,7 @@ export async function apiRequest<T>(
       throw err;
     }
     throw new ApiClientError(
-      'Unable to reach CampusConnect server. Please check your connection and try again.',
+      'Unable to reach FindLoop server. Please check your connection and try again.',
       0,
       'NETWORK_ERROR',
     );

@@ -11,6 +11,7 @@ import {
   User,
 } from 'lucide-react';
 import { AlertBanner } from '../components/AlertBanner';
+import { AnimatedCounter } from '../components/AnimatedCounter';
 import { EmptyState } from '../components/EmptyState';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { StatusBadge } from '../components/StatusBadge';
@@ -138,31 +139,31 @@ export function StudentDashboardPage() {
       <section aria-label="Quick actions" className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Link
           to="/items"
-          className="cc-card flex items-center gap-3 p-4 transition-colors hover:bg-ivory-50"
+          className="fl-card-interactive flex items-center gap-3 p-4"
         >
           <Search className="h-5 w-5 shrink-0 text-campus" aria-hidden="true" />
-          <span className="text-sm font-semibold text-navy">Browse Items</span>
+          <span className="text-sm font-bold text-navy">Browse Items</span>
         </Link>
         <Link
           to="/my-reports"
-          className="cc-card flex items-center gap-3 p-4 transition-colors hover:bg-ivory-50"
+          className="fl-card-interactive flex items-center gap-3 p-4"
         >
           <ClipboardList className="h-5 w-5 shrink-0 text-campus" aria-hidden="true" />
-          <span className="text-sm font-semibold text-navy">My Reports</span>
+          <span className="text-sm font-bold text-navy">My Reports</span>
         </Link>
         <Link
           to="/my-claims"
-          className="cc-card flex items-center gap-3 p-4 transition-colors hover:bg-ivory-50"
+          className="fl-card-interactive flex items-center gap-3 p-4"
         >
           <FileText className="h-5 w-5 shrink-0 text-campus" aria-hidden="true" />
-          <span className="text-sm font-semibold text-navy">My Claims</span>
+          <span className="text-sm font-bold text-navy">My Claims</span>
         </Link>
         <Link
           to="/profile"
-          className="cc-card flex items-center gap-3 p-4 transition-colors hover:bg-ivory-50"
+          className="fl-card-interactive flex items-center gap-3 p-4"
         >
           <User className="h-5 w-5 shrink-0 text-campus" aria-hidden="true" />
-          <span className="text-sm font-semibold text-navy">Profile</span>
+          <span className="text-sm font-bold text-navy">Profile</span>
         </Link>
       </section>
 
@@ -179,48 +180,48 @@ export function StudentDashboardPage() {
             aria-label="Summary metrics"
             className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
           >
-            <div className="cc-card p-5">
+            <div className="fl-card-interactive p-5">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                 Total Reports
               </p>
-              <p className="mt-2 text-3xl font-bold text-navy">
-                {stats.totalReports}
+              <p className="mt-2 text-3xl font-extrabold text-navy">
+                <AnimatedCounter value={stats.totalReports} />
               </p>
               <p className="mt-1 text-xs text-slate-600">
                 {stats.openReports} active in recent reports
               </p>
             </div>
 
-            <div className="cc-card p-5">
+            <div className="fl-card-interactive p-5">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                 Submitted Claims
               </p>
-              <p className="mt-2 text-3xl font-bold text-navy">
-                {stats.totalClaims}
+              <p className="mt-2 text-3xl font-extrabold text-navy">
+                <AnimatedCounter value={stats.totalClaims} />
               </p>
               <p className="mt-1 text-xs text-slate-600">
                 {stats.activeClaims} pending or approved
               </p>
             </div>
 
-            <div className="cc-card p-5">
+            <div className="fl-card-interactive p-5">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                 Active Claims
               </p>
-              <p className="mt-2 text-3xl font-bold text-amberaccent-700">
-                {stats.activeClaims}
+              <p className="mt-2 text-3xl font-extrabold text-amberaccent-700">
+                <AnimatedCounter value={stats.activeClaims} />
               </p>
               <p className="mt-1 text-xs text-slate-600">
                 Awaiting review or pickup
               </p>
             </div>
 
-            <div className="cc-card p-5">
+            <div className="fl-card-interactive p-5">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                 Recoveries
               </p>
-              <p className="mt-2 text-3xl font-bold text-campus">
-                {stats.recoveredCount}
+              <p className="mt-2 text-3xl font-extrabold text-campus">
+                <AnimatedCounter value={stats.recoveredCount} />
               </p>
               <p className="mt-1 text-xs text-slate-600">
                 Completed handovers
